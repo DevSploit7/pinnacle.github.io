@@ -14,39 +14,260 @@
     .floating-btn a { display: block; margin: 5px 0; }
   </style>
 </head>
-<body class="font-sans text-gray-900">
+<body class="font-sans text-gray-900"
+    <!-- Sticky Discount Button -->
+    <button onclick="openModal()" class="fixed right-0 top-1/2 transform -translate-y-1/2 rotate-[-90deg] origin-bottom-right bg-gradient-to-r from-blue-500 to-indigo-600 text-white text-sm px-4 py-2 rounded-full shadow-lg hover:from-blue-600 hover:to-indigo-700 transition-all duration-300 z-50">
+      Unlock Discounted Price List
+    </button>
 
-  <!-- Navbar -->
-  <nav class="fixed w-full bg-white shadow z-50">
-    <div class="max-w-7xl mx-auto flex justify-between items-center py-4 px-6">
-      <h1 class="text-2xl font-bold text-indigo-600">The Pinnacle</h1>
-      <div class="space-x-6 hidden md:flex">
-        <a href="#about" class="hover:text-indigo-600">About</a>
-        <a href="#location" class="hover:text-indigo-600">Location</a>
-        <a href="#floorplans" class="hover:text-indigo-600">Floor Plans</a>
-        <a href="#amenities" class="hover:text-indigo-600">Amenities</a>
-        <a href="#contact" class="hover:text-indigo-600">Contact</a>
+<!-- Modal -->
+<div id="leadModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+  <div class="bg-white rounded-2xl shadow-2xl p-6 w-[90%] max-w-md relative animate-fadeIn border border-blue-100">
+    <button onclick="closeModal()" class="absolute top-2 right-3 text-gray-500 hover:text-black text-2xl">&times;</button>
+    <h2 class="text-2xl font-extrabold mb-2 text-center text-blue-700">Grab Discounted Price List</h2>
+    <p class="text-sm text-gray-600 text-center mb-4">
+      Fill in your details to get <span class="font-medium text-blue-600">exclusive pricing</span> and access to <span class="italic">unlisted units</span>.
+    </p>
+    <form action="https://formsubmit.co/shaurya.rawat36@gmail.com" method="POST" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium mb-1">Your Name <span class="text-red-500">*</span></label>
+        <input type="text" name="name" required placeholder="John Doe" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400" />
       </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Phone Number <span class="text-red-500">*</span></label>
+        <input type="tel" name="phone" required placeholder="9876543210" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Email (optional)</label>
+        <input type="email" name="email" placeholder="you@example.com" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400" />
+      </div>
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_autoresponse" value="Thanks for your interest. We'll reach out shortly with your exclusive price list and availability.">
+      <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-2 rounded-lg font-semibold hover:from-blue-700 hover:to-indigo-700 transition duration-300">
+        Get My Discounted Price List
+      </button>
+    </form>
+  </div>
+</div>>
+
+<!-- Lead Capture Modal -->
+<div id="lead-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-2xl p-8 w-[90%] max-w-md relative shadow-xl">
+        
+        <!-- Close Button -->
+        <button id="close-modal" class="absolute top-4 right-4 text-black hover:text-gray-800">
+            <i class="fas fa-times text-2xl"></i>
+        </button>
+
+        <!-- Logo -->
+        <div class="text-center mb-4">
+            <img src="./public/images/logo.jpeg" alt="Logo" class="w-24 mx-auto">
+        </div>
+
+        <h2 class="text-2xl font-bold text-blue-700 mb-3 text-center">Get Exclusive Listings!</h2>
+        <p class="text-gray-600 mb-6 text-center">Join our list for <span class="font-semibold text-blue-600">special prices</span> and <em>unlisted units</em>.</p>
+
+        <form id="lead-form" class="space-y-4">
+            <div>
+                <label class="block text-gray-700 font-medium mb-1">Name</label>
+                <input type="text" name="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+            <div>
+                <label class="block text-gray-700 font-medium mb-1">Email</label>
+                <input type="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+            <div>
+                <label class="block text-gray-700 font-medium mb-1">Phone Number</label>
+                <input type="tel" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+            <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3 rounded-lg transition duration-300">Subscribe Now</button>
+        </form>
     </div>
-  </nav>
+</div>
+
+<!-- Modal Script -->
+<script>
+const leadModal = document.getElementById('lead-modal');
+const closeModalBtn = document.getElementById('close-modal');
+const leadForm = document.getElementById('lead-form');
+
+// Show after 2 seconds if not already shown in this session
+window.addEventListener('load', () => {
+    if (!sessionStorage.getItem('modalShown')) {
+        setTimeout(() => {
+            leadModal.classList.remove('hidden');
+        }, 2000);
+    }
+});
+
+// Close modal
+function closeLeadModal() {
+    leadModal.classList.add('hidden');
+    sessionStorage.setItem('modalShown', 'true');
+}
+
+closeModalBtn.addEventListener('click', closeLeadModal);
+
+// Close when clicking outside content
+leadModal.addEventListener('click', (e) => {
+    if (e.target === leadModal) {
+        closeLeadModal();
+    }
+});
+
+// On form submit
+leadForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Thank you! We will reach out soon.');
+    closeLeadModal();
+    leadForm.reset();
+});
+</script>
+
+
+<!-- Auto Open Lead Popup -->
+<script>
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      var leadModal = new bootstrap.Modal(document.getElementById('leadPopupModal'));
+      leadModal.show();
+    }, 2000); // 2 seconds after page load
+  });
+</script>
+<!-- JavaScript -->
+<script>
+  function openModal() {
+    document.getElementById('leadModal').classList.remove('hidden');
+  }
+  function closeModal() {
+    document.getElementById('leadModal').classList.add('hidden');
+  }
+</script>
+
+    <!-- Top Bar -->
+<div class="w-full bg-gradient-to-r from-blue-900 via-indigo-800 to-blue-900 text-white text-sm">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between px-4 py-2">
+    
+    <!-- Left Text -->
+    <p class="hidden md:block text-white/80 tracking-wide">
+      🏡 RERA Approved • Ultra Luxury 4 & 5 BHK Apartments • Duplex
+        </p>
+
+    <!-- Contact Info -->
+    <div class="flex items-center gap-6 mt-2 md:mt-0">
+      <a href="tel:+917009869291" 
+         class="flex items-center gap-2 hover:text-brand-300 transition-colors duration-300">
+        <span class="bg-white/10 p-1.5 rounded-full">📞</span>
+        +91 7009869291
+      </a>
+      
+      <a href="mailto:grandeurestate1@gmail.com" 
+         class="flex items-center gap-2 hover:text-brand-300 transition-colors duration-300">
+        <span class="bg-white/10 p-1.5 rounded-full">✉️</span>
+        grandeurestate1@gmail.com
+      </a>
+    </div>
+  </div>
+</div>
+
+
+<!-- Header / Nav -->
+<header class="sticky top-0 z-50 bg-white/70 backdrop-blur-md border-b border-gray-200 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+    
+    <!-- Logo + Brand -->
+    <a href="#home" class="flex items-center gap-3 font-extrabold text-lg md:text-xl tracking-tight">
+      <img src="./public/images/logo.jpeg" alt="The Pinnacle Logo" class="h-12 md:h-14 w-auto object-contain">
+      <div class="hidden sm:flex flex-col leading-tight">
+        <span class="text-gray-900">The <span class="text-brand-700">The Pinnacle</span></span>
+        <span class="text-sm text-gray-500">New Chandigarh</span>
+      </div>
+    </a>
+
+    <!-- Mobile Nav Button -->
+    <button id="navToggle" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-gray-300 hover:bg-gray-100 transition-colors" aria-label="Open Menu">
+      ☰
+    </button>
+
+    <!-- Desktop Nav -->
+    <nav id="navMenu" class="hidden md:flex items-center gap-6 text-sm font-medium">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#stats" class="nav-link">Highlights</a>
+      <a href="#amenities" class="nav-link">Amenities</a>
+      <a href="#location" class="nav-link">Location</a>
+      <a href="#developer" class="nav-link">Developer</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <!-- WhatsApp Button -->
+      <a href="https://wa.me/917009869291" target="_blank" class="ml-2 inline-flex items-center gap-2 bg-green-500 text-white px-4 py-2 rounded-xl shadow hover:bg-green-600 transition-all">
+        💬 WhatsApp
+      </a>
+    </nav>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="md:hidden hidden border-t border-gray-200 bg-white/95 backdrop-blur-sm shadow-lg">
+    <div class="px-4 py-4 grid gap-3 text-sm font-medium">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#stats" class="nav-link">Highlights</a>
+      <a href="#amenities" class="nav-link">Amenities</a>
+      <a href="#location" class="nav-link">Location</a>
+      <a href="#developer" class="nav-link">Developer</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <!-- WhatsApp Button -->
+      <a href="https://wa.me/917009869291" target="_blank" class="inline-flex items-center justify-center gap-2 bg-green-500 text-white px-4 py-2 rounded-xl shadow hover:bg-green-600 transition-all">
+        💬 WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Extra styling -->
+<style>
+  .nav-link {
+    position: relative;
+    color: #374151; /* gray-700 */
+    transition: color 0.3s ease;
+  }
+  .nav-link:hover {
+    color: #1d4ed8; /* brand-700 */
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: #1d4ed8;
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+</style>
 
   <!-- Hero -->
-  <section class="h-screen flex items-center justify-center bg-cover bg-center text-white relative" style="background-image: url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1350&q=80');">
+  <section class="h-screen flex items-center justify-center bg-cover bg-center text-white relative" style="background-image: url('./public/images/exterior.jpg');">
     <div class="absolute inset-0 bg-black bg-opacity-50"></div>
     <div class="relative text-center px-4">
       <h2 class="text-5xl md:text-6xl font-extrabold mb-4">Luxury Living at The Pinnacle</h2>
       <p class="text-lg md:text-xl mb-6">Experience elegance, comfort, and sophistication like never before.</p>
-      <a href="#contact" class="px-6 py-3 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700">Book a Visit</a>
-    </div>
+    <a href="https://wa.me/917009869291" target="_blank" 
+           class="inline-flex items-center gap-2 bg-green-500 text-white px-5 py-3 rounded-xl font-semibold shadow-soft hover:bg-green-600">
+          💬 Chat on WhatsApp
+        </a>
+
+        <!-- Call Now -->
+        <a href="tel:+917009869291"
+           class="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-3 rounded-xl font-semibold shadow-soft hover:bg-blue-700">
+          📞 Call Now
+        </a>
+
+
+      </div>
   </section>
 
-  <!-- About -->
-  <section id="about" class="py-20 bg-gray-50">
-    <div class="max-w-6xl mx-auto text-center px-6 reveal">
-      <h2 class="text-4xl font-bold mb-6">About the Builder</h2>
-      <p class="text-lg text-gray-600">The Pinnacle is crafted by Sham Exotic Group, delivering excellence and trust in real estate for over two decades. Our vision is to create living spaces that redefine luxury.</p>
-    </div>
-  </section>
 
   <!-- Location -->
   <section id="location" class="py-20">
@@ -61,63 +282,498 @@
       </div>
     </div>
   </section>
+  
 
-  <!-- Floor Plans -->
-  <section id="floorplans" class="py-20 bg-gray-50">
-    <div class="max-w-6xl mx-auto text-center px-6 reveal">
-      <h2 class="text-4xl font-bold mb-6">Floor Plans & Pricing</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-white shadow rounded p-6">
-          <h3 class="text-xl font-bold">2 BHK</h3>
-          <p class="text-gray-600 mb-4">Modern & spacious layout.</p>
-          <span class="text-indigo-600 font-bold">₹70 Lakhs*</span>
+<!-- About -->
+<section id="about" class="py-20 bg-gradient-to-r from-gray-50 via-white to-gray-100">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 items-center gap-12">
+    
+    <!-- Text Content -->
+    <div class="reveal text-left">
+      <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">
+        About the Builder
+      </h2>
+      <p class="text-lg md:text-xl text-gray-700 leading-relaxed mb-6">
+        The <span class="font-semibold text-indigo-600">Pinnacle</span> is brought to life by 
+        <span class="font-semibold">Sham Exotic Group</span>, a trusted name in real estate for 
+        over two decades. With an unwavering commitment to <span class="text-indigo-600 font-medium">quality, innovation, and trust</span>, 
+        we craft homes that embody luxury, elegance, and timeless design.
+      </p>
+      <p class="text-lg text-gray-600 leading-relaxed">
+        Our vision is simple yet powerful: to create living spaces that 
+        <span class="font-semibold">redefine modern luxury</span> and set new benchmarks 
+        in comfort, sophistication, and lifestyle experiences.
+      </p>
+    </div>
+
+    <!-- Image -->
+    <div class="relative group">
+      <img 
+        src="./public/images/The-Residency-By-MCC.jpg" 
+        alt="Luxury Real Estate" 
+        class="rounded-2xl shadow-lg transform group-hover:scale-105 transition duration-500"
+      >
+      <div class="absolute inset-0 bg-gradient-to-tr from-indigo-600/20 to-transparent rounded-2xl"></div>
+    </div>
+
+  </div>
+</section>
+
+    <!-- Visionaries Section -->
+<section id="visionaries" class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <!-- Heading -->
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900">
+        Meet the Visionaries
+      </h2>
+      <p class="mt-4 text-lg text-gray-600">
+        The brilliance behind <span class="font-semibold">THE PINNACLE</span>
+      </p>
+    </div>
+
+    <!-- Flex Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      
+      <!-- Zafar -->
+      <div class="flex flex-col items-center text-center bg-white p-8 rounded-2xl shadow-lg">
+        <!-- Portrait -->
+        <div class="w-40 h-40 mb-6 rounded-full overflow-hidden border-4 border-gray-200 shadow-md">
+          <!-- Replace src with Zafar's portrait -->
+          <img src="./public/zafar" alt="Zafar - The Interior Guy" class="w-full h-full object-cover">
         </div>
-        <div class="bg-white shadow rounded p-6">
-          <h3 class="text-xl font-bold">3 BHK</h3>
-          <p class="text-gray-600 mb-4">Luxury family apartment.</p>
-          <span class="text-indigo-600 font-bold">₹95 Lakhs*</span>
+        <h3 class="text-2xl font-bold text-gray-900">Zafar – The Interior Marvel</h3>
+        <p class="mt-4 text-gray-600 leading-relaxed">
+          His vision transforms spaces into a symphony of elegance and comfort, where every 
+          room tells a story of style and sophistication. With Hafeez Contractor's architectural 
+          prowess and Zafar's artistic finesse, <span class="font-semibold">THE PINNACLE</span> becomes the epitome of 
+          unparalleled living.
+        </p>
+      </div>
+
+      <!-- Hafeez -->
+      <div class="flex flex-col items-center text-center bg-white p-8 rounded-2xl shadow-lg">
+        <!-- Portrait -->
+        <div class="w-40 h-40 mb-6 rounded-full overflow-hidden border-4 border-gray-200 shadow-md">
+          <!-- Replace src with Hafeez's portrait -->
+          <img src="./public/hafeez.jpg" alt="Hafeez Contractor" class="w-full h-full object-cover">
         </div>
-        <div class="bg-white shadow rounded p-6">
-          <h3 class="text-xl font-bold">4 BHK</h3>
-          <p class="text-gray-600 mb-4">Ultimate luxury living.</p>
-          <span class="text-indigo-600 font-bold">₹1.25 Cr*</span>
+        <h3 class="text-2xl font-bold text-gray-900">Ar.Hafeez Contractor</h3>
+        <p class="mt-4 text-gray-600 leading-relaxed">
+          At <span class="font-semibold">THE PINNACLE</span>, every detail is a testament to luxury and aesthetics. 
+          Renowned architect <span class="italic">'Hafeez Contractor'</span> has lent his exceptional expertise to 
+          ensure that the design and planning of this residential masterpiece are nothing short 
+          of spectacular. A name synonymous with excellence in real estate architecture, not 
+          just in India but across the globe, his touch guarantees timeless architectural brilliance.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Fully Equipped Flats -->
+<section id="flats" class="py-20 bg-gradient-to-r from-gray-50 via-white to-gray-100">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    
+    <!-- Heading -->
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900">
+        Providing <span class="text-yellow-600">Fully Equipped</span> Flats
+      </h2>
+      <p class="mt-4 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+        Discover the perfect blend of <span class="font-semibold text-yellow-600">style</span> and 
+        <span class="font-semibold text-yellow-600">substance</span> in our fully loaded flats, featuring 
+        cutting-edge amenities, sleek designs, and lavish finishes – the epitome of modern luxury living.
+      </p>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+      
+      <!-- Feature 1 -->
+      <div class="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-2xl transition transform hover:-translate-y-2">
+        <i class="fa-solid fa-box-open text-5xl text-yellow-600 mb-6"></i>
+        <h3 class="font-bold text-2xl mb-3">Spacious Cupboards</h3>
+        <p class="text-gray-600">Elegant and expansive storage solutions in every bedroom.</p>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-2xl transition transform hover:-translate-y-2">
+        <i class="fa-solid fa-microphone-lines text-5xl text-yellow-600 mb-6"></i>
+        <h3 class="font-bold text-2xl mb-3">Alexa-Enabled Rooms</h3>
+        <p class="text-gray-600">Smart home automation for effortless luxury living.</p>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-2xl transition transform hover:-translate-y-2">
+        <i class="fa-solid fa-tree text-5xl text-yellow-600 mb-6"></i>
+        <h3 class="font-bold text-2xl mb-3">Wooden Flooring</h3>
+        <p class="text-gray-600">Premium wooden flooring in master bedrooms for elegance.</p>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-2xl transition transform hover:-translate-y-2">
+        <i class="fa-solid fa-fan text-5xl text-yellow-600 mb-6"></i>
+        <h3 class="font-bold text-2xl mb-3">VRV AC</h3>
+        <p class="text-gray-600">Centralized luxury air-conditioning system for perfect comfort.</p>
+      </div>
+
+      <!-- Feature 5 -->
+      <div class="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-2xl transition transform hover:-translate-y-2">
+        <i class="fa-solid fa-kitchen-set text-5xl text-yellow-600 mb-6"></i>
+        <h3 class="font-bold text-2xl mb-3">Modular Kitchen</h3>
+        <p class="text-gray-600">Modern modular kitchens with premium fittings & finishes.</p>
+      </div>
+
+      <!-- Feature 6 -->
+      <div class="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-2xl transition transform hover:-translate-y-2">
+        <i class="fa-solid fa-bath text-5xl text-yellow-600 mb-6"></i>
+        <h3 class="font-bold text-2xl mb-3">Luxury Bathrooms</h3>
+        <p class="text-gray-600">Designer bathrooms with world-class fittings & smart utilities.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Kitchen -->
+<section id="kitchen" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 grid md:grid-cols-2 gap-12 items-center">
+    
+    <div>
+      <img src="./public/images/modularkitchen.jpeg" alt="Kitchen" class="rounded-2xl shadow-lg">
+    </div>
+
+    <div>
+      <h2 class="text-3xl font-extrabold text-gray-900 mb-6">Modular Kitchen</h2>
+      <ul class="space-y-4 text-gray-700">
+        <li>✔️ Fully modular kitchen with sleek designs</li>
+        <li>✔️ Includes Hob, Chimney, Oven & Microwave</li>
+        <li>✔️ Attached washing area</li>
+        <li>✔️ Exhaust fans in all washrooms</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Washrooms -->
+<section id="washrooms" class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <h2 class="text-3xl font-extrabold text-gray-900 mb-10 text-center">Luxury Washrooms</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+      <div class="bg-white p-6 rounded-2xl shadow-lg">
+        <i class="fa-solid fa-bath text-3xl text-yellow-600 mb-4"></i>
+        <p>Premium Geysers (Jaquar, AO Smith, Havells, or equivalent)</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-lg">
+        <i class="fa-solid fa-fan text-3xl text-yellow-600 mb-4"></i>
+        <p>Exhaust Fans in all washrooms</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-lg">
+        <i class="fa-solid fa-border-top-left text-3xl text-yellow-600 mb-4"></i>
+        <p>Full height wall tiles (ceiling height)</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-lg">
+        <i class="fa-solid fa-shower text-3xl text-yellow-600 mb-4"></i>
+        <p>Glass partitions for a sleek finish</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Elevated Luxury -->
+<section id="elevated" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <h2 class="text-4xl font-extrabold text-gray-900 mb-6">Elevated Luxury</h2>
+      <p class="text-lg text-gray-700 mb-4">Experience luxury living with a <strong>2-acre sky garden</strong> offering breathtaking views and a sprawling <strong>5-acre landscaped open area</strong> on the ground, blending nature with modern design.</p>
+      <div class="flex items-center space-x-6 mt-6">
+        <div class="text-center">
+          <span class="text-5xl font-extrabold text-yellow-600">70%</span>
+          <p class="text-gray-600">Open Area + Green Area</p>
+        </div>
+        <div class="text-center">
+          <span class="text-5xl font-extrabold text-yellow-600">30%</span>
+          <p class="text-gray-600">Construction Area</p>
         </div>
       </div>
     </div>
-  </section>
+    <div>
+      <img src="./public/images/skygarden.webp" alt="Sky Garden" class="rounded-2xl shadow-lg">
+    </div>
+  </div>
+</section>
 
-  <!-- Amenities -->
-  <section id="amenities" class="py-20">
-    <div class="max-w-6xl mx-auto text-center px-6 reveal">
-      <h2 class="text-4xl font-bold mb-6">Amenities</h2>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-        <div class="p-4 bg-white shadow rounded"><i class="bi bi-tree text-3xl text-green-600"></i><p>Green Spaces</p></div>
-        <div class="p-4 bg-white shadow rounded"><i class="bi bi-droplet text-3xl text-blue-600"></i><p>Swimming Pool</p></div>
-        <div class="p-4 bg-white shadow rounded"><i class="bi bi-basketball text-3xl text-orange-600"></i><p>Sports</p></div>
-        <div class="p-4 bg-white shadow rounded"><i class="bi bi-shield-check text-3xl text-indigo-600"></i><p>24/7 Security</p></div>
+<!-- Clubhouse -->
+<section id="clubhouse" class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 text-center">
+    <h2 class="text-4xl font-extrabold text-gray-900 mb-6">1 Lakh+ Sq Ft Grand Clubhouse</h2>
+    <p class="text-lg text-gray-600 mb-12">Indulge in opulent amenities crafted for luxury living</p>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10 text-left">
+      
+      <div class="bg-white p-6 rounded-2xl shadow-lg">
+        <h3 class="font-bold text-xl mb-2">🏏 Recreational</h3>
+        <p>Cricket pitch, Badminton, Tennis, Table Tennis, Squash Courts</p>
+      </div>
+      
+      <div class="bg-white p-6 rounded-2xl shadow-lg">
+        <h3 class="font-bold text-xl mb-2">💪 Wellness</h3>
+        <p>State-of-the-art Gym & Swimming Pool</p>
+      </div>
+      
+      <div class="bg-white p-6 rounded-2xl shadow-lg">
+        <h3 class="font-bold text-xl mb-2">📖 Lifestyle</h3>
+        <p>Library, Golf Activity Zone, Kids Play Area</p>
+      </div>
+      
+      <div class="bg-white p-6 rounded-2xl shadow-lg">
+        <h3 class="font-bold text-xl mb-2">🍽️ Hospitality</h3>
+        <p>Exquisite Restaurant & Bar</p>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- Crown Tower -->
+<section id="crown" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <h2 class="text-4xl font-extrabold text-gray-900 mb-6">Crown Tower</h2>
+      <p class="text-lg text-gray-700 mb-4">Experience unparalleled luxury at <strong>THE PINNACLE</strong>, where exquisite design and masterful craftsmanship redefine living. Our bold outer elevation merges modern architecture with timeless aesthetics, promising a captivating experience that leaves you in awe.</p>
+      <ul class="space-y-3 text-gray-700 mt-6">
+        <li>✔️ Parking Space – Convenient covered parking</li>
+        <li>✔️ 6-Tier Private Security for each tower</li>
+        <li>✔️ 24/7 Medical Center with doctors & ambulance</li>
+        <li>✔️ Fitness Center with Gym & Sports Courts</li>
+        <li>✔️ Recreation – Golf, Cricket, Basketball, Tennis</li>
+        <li>✔️ Prime Location – Easy airport & highway access</li>
+      </ul>
+    </div>
+    <div>
+      <img src="./public/images/crowntower.webp" alt="Crown Tower" class="rounded-2xl shadow-lg">
+    </div>
+  </div>
+</section>
+<!-----------------------------------Siteplan floorplans and Brochure--------------------------------->     
+
+<!-- Plans & Brochure Section -->
+<section class="px-5 py-16 bg-gray-100">
+  <div class="max-w-6xl mx-auto text-center mb-12">
+    <h2 class="text-3xl font-bold mb-2">Explore Our Plans & Brochure</h2>
+    <p class="text-gray-600">Browse the complete site layout, floor designs, and download the brochure for detailed specifications.</p>
+  </div>
+
+  <div class="grid gap-8 grid-cols-1 md:grid-cols-3 max-w-6xl mx-auto">
+    <!-- Site Plan Card -->
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300">
+      <img src="./public/images/masterplan.jpg" alt="Site Plan" class="w-full h-64 object-cover">
+      <div class="p-5 flex flex-col items-center">
+        <h3 class="text-xl font-semibold mb-3">Master Plan</h3>
+        <a href="./pdfs/siteplan.pdf" download class="inline-block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Download PDF</a>
       </div>
     </div>
-  </section>
 
-  <!-- Contact -->
-  <section id="contact" class="py-20 bg-gray-50">
-    <div class="max-w-6xl mx-auto text-center px-6 reveal">
-      <h2 class="text-4xl font-bold mb-6">Contact Us</h2>
-      <p class="text-lg text-gray-600 mb-6">Book a site visit today and step into your dream home.</p>
-      <a href="tel:+919876543210" class="px-6 py-3 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700">Call Now</a>
+    <!-- Floor Plans Card -->
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300">
+      <img src="./public/images/5bhk.avif" alt="Floor Plans" class="w-full h-64 object-cover">
+      <div class="p-5 flex flex-col items-center">
+        <h3 class="text-xl font-semibold mb-3">5-BHK</h3>
+        <a href="./pdfs/floorplans.pdf" download class="inline-block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Download PDF</a>
+      </div>
     </div>
-  </section>
+
+    <!-- Floor Plans Card -->
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300">
+      <img src="./public/images/3bhk.jpeg" alt="Floor Plans" class="w-full h-64 object-cover">
+      <div class="p-5 flex flex-col items-center">
+        <h3 class="text-xl font-semibold mb-3">3-BHK</h3>
+        <a href="./pdfs/floorplans.pdf" download class="inline-block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Download PDF</a>
+      </div>
+    </div>
+    <!------brochure Card------>
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300">
+      <img src="./public/images/pdflogo.png" alt="Brochure Preview" class="w-full h-64 object-cover filter blur-sm">
+      <div class="p-5 flex flex-col items-center">
+        <h3 class="text-xl font-semibold mb-3">Brochure</h3>
+        <a href="./public/Pinnacle Brochure_A3 Size_Final_New.pdf" download class="inline-block bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Download PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!---------------------------Gallery Section-------------------------------------->
+
+<section id="gallery" class="py-16 px-5 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <!-- Heading -->
+    <h2 class="text-4xl md:text-5xl font-bold text-center text-gray-800 mb-6">
+      Project Gallery
+    </h2>
+    <p class="text-center text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-14">
+      Explore the stunning design, architecture, and luxury elements of Tiara . These images capture the essence of premium living.
+    </p>
+
+    <!-- Responsive Gallery Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <!-- Image Item -->
+      <div class="group relative overflow-hidden rounded-xl shadow-lg">
+        <img src="./public/images/11.png" alt="Gallery Image" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+          <span class="text-white text-sm font-semibold">Exterior view</span>
+        </div>
+      </div>
+
+      <!-- Repeat as needed -->
+      <div class="group relative overflow-hidden rounded-xl shadow-lg">
+        <img src="./public/images/13.jpg" alt="Gallery Image" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+          <span class="text-white text-sm font-semibold">front view</span>
+        </div>
+      </div>
+
+      <div class="group relative overflow-hidden rounded-xl shadow-lg">
+        <img src="./public/images/building.jpg" alt="Gallery Image" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+          <span class="text-white text-sm font-semibold">Project view</span>
+        </div>
+      </div>
+
+      <div class="group relative overflow-hidden rounded-xl shadow-lg">
+        <img src="./public/images/commercial.jpg" alt="Gallery Image" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+          <span class="text-white text-sm font-semibold">commercial Space</span>
+        </div>
+      </div>
+
+      <div class="group relative overflow-hidden rounded-xl shadow-lg">
+        <img src="./public/images/entrance.jpg" alt="Gallery Image" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+          <span class="text-white text-sm font-semibold">entrance</span>
+        </div>
+      </div>
+      
+      <div class="group relative overflow-hidden rounded-xl shadow-lg">
+        <img src="./public/images/Lobby.jpg" alt="Gallery Image" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+          <span class="text-white text-sm font-semibold">Lobby</span>
+        </div>
+      </div>
+      
+      <div class="group relative overflow-hidden rounded-xl shadow-lg">
+        <img src="./public/images/modularkitchen.jpeg" alt="Gallery Image" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+          <span class="text-white text-sm font-semibold">Modular Kitchen</span>
+        </div>
+      </div>
+      <div class="group relative overflow-hidden rounded-xl shadow-lg">
+        <img src="./public/images/showrooms.jpg" alt="Gallery Image" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+          <span class="text-white text-sm font-semibold">showrooms</span>
+        </div>
+      </div>
+           <div class="group relative overflow-hidden rounded-xl shadow-lg">
+        <img src="./public/images/skygarden.webp" alt="Gallery Image" class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+          <span class="text-white text-sm font-semibold">skygarden</span>
+        </div>
+      </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-14">
+      <a href="https://wa.me/917009869291?text=I%20want%20to%20book%20a%20site%20visit%20for%20Marbella%20Royce"
+         target="_blank"
+         class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full shadow-lg text-lg font-semibold transition">
+        📸 Book a Site Visit to See It Live
+      </a>
+    </div>
+  </div>
+</section>
+<!-- Contact -->
+<section id="contact" class="py-16 md:py-24 bg-gray-50 border-y border-gray-200">
+  <div class="max-w-7xl mx-auto px-4">
+    
+    <!-- Heading -->
+    <div class="reveal text-center max-w-3xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Book Site Visit – The Pinnacle</h2>
+      <p class="mt-4 text-gray-700">Ownership after profile review only. Reach out to our team for curated assistance.</p>
+    </div>
+
+    <div class="mt-10 grid lg:grid-cols-2 gap-8">
+      
+      <!-- Contact Cards -->
+      <div class="grid sm:grid-cols-2 gap-6">
+        
+        <!-- Phone -->
+        <div class="reveal rounded-2xl bg-white p-6 shadow-soft border border-gray-100 hover:shadow-lg transition">
+          <p class="text-sm text-gray-500 flex items-center gap-2"><i class="fa-solid fa-phone text-yellow-600"></i> 01. Phone Number</p>
+          <a href="tel:+917009869291" class="mt-2 block text-2xl font-bold text-gray-900 hover:underline">+91-7009869291</a>
+        </div>
+        
+        <!-- Email -->
+        <div class="reveal rounded-2xl bg-white p-6 shadow-soft border border-gray-100 hover:shadow-lg transition">
+          <p class="text-sm text-gray-500 flex items-center gap-2"><i class="fa-solid fa-envelope text-yellow-600"></i> 02. Our Email</p>
+          <a href="mailto:grandeurestate1@gmail.com" class="mt-2 block text-sm font-bold text-gray-900 hover:underline">grandeurestate1@gmail.com</a>
+        </div>
+        
+        <!-- Address -->
+        <div class="reveal rounded-2xl bg-white p-6 shadow-soft border border-gray-100 hover:shadow-lg transition">
+          <p class="text-sm text-gray-500 flex items-center gap-2"><i class="fa-solid fa-location-dot text-yellow-600"></i> 03. Our Address</p>
+          <p class="mt-2 text-lg font-semibold text-gray-900">Sector 83 Alpha, IT City – Mohali, Punjab 140308</p>
+        </div>
+        
+        <!-- Hours -->
+        <div class="reveal rounded-2xl bg-white p-6 shadow-soft border border-gray-100 hover:shadow-lg transition">
+          <p class="text-sm text-gray-500 flex items-center gap-2"><i class="fa-solid fa-clock text-yellow-600"></i> 04. Our Hours</p>
+          <p class="mt-2 text-lg font-semibold text-gray-900">Mon - Fri: 9 am - 6 pm<br/>Sat & Sun: 10 am - 7 pm</p>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <form class="reveal bg-white rounded-2xl shadow-soft border border-gray-100 p-6 grid gap-4" onsubmit="event.preventDefault(); alert('Thanks! Our team will contact you shortly.');">
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm text-gray-600">Full Name</label>
+            <input required type="text" class="mt-1 w-full rounded-xl border-gray-300 focus:border-yellow-600 focus:ring-yellow-600" placeholder="Your name" />
+          </div>
+          <div>
+            <label class="block text-sm text-gray-600">Phone</label>
+            <input required type="tel" class="mt-1 w-full rounded-xl border-gray-300 focus:border-yellow-600 focus:ring-yellow-600" placeholder="+91-XXXXXXXXXX" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm text-gray-600">Email</label>
+          <input type="email" class="mt-1 w-full rounded-xl border-gray-300 focus:border-yellow-600 focus:ring-yellow-600" placeholder="you@example.com" />
+        </div>
+        <div>
+          <label class="block text-sm text-gray-600">Message</label>
+          <textarea rows="4" class="mt-1 w-full rounded-xl border-gray-300 focus:border-yellow-600 focus:ring-yellow-600" placeholder="I’d like to book a site visit on..."></textarea>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="inline-flex items-center gap-2 bg-yellow-600 text-white px-5 py-3 rounded-xl font-semibold shadow-soft hover:bg-yellow-700">
+            <i class="fa-solid fa-paper-plane"></i> Submit
+          </button>
+          <a href="https://maps.google.com/?q=Sector+83+Alpha,+IT+City,+Mohali,+Punjab" target="_blank" class="text-yellow-600 font-semibold hover:underline">
+            <i class="fa-solid fa-map-location-dot"></i> Open in Google Maps →
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
 
   <!-- Floating Buttons -->
   <div class="floating-btn">
-    <a href="tel:+919876543210" class="bg-green-600 text-white p-3 rounded-full shadow"><i class="bi bi-telephone"></i></a>
-    <a href="mailto:info@thepinnacle.com" class="bg-blue-600 text-white p-3 rounded-full shadow"><i class="bi bi-envelope"></i></a>
-    <a href="https://wa.me/919876543210" target="_blank" class="bg-green-500 text-white p-3 rounded-full shadow"><i class="bi bi-whatsapp"></i></a>
+    <a href="tel:+917009869291" class="bg-green-600 text-white p-3 rounded-full shadow"><i class="bi bi-telephone"></i></a>
+    <a href="mailto:grandeurestate1@gmail.com" class="bg-blue-600 text-white p-3 rounded-full shadow"><i class="bi bi-envelope"></i></a>
+    <a href="https://wa.me/917009869291" target="_blank" class="bg-green-500 text-white p-3 rounded-full shadow"><i class="bi bi-whatsapp"></i></a>
   </div>
 
   <!-- Footer -->
   <footer class="bg-gray-900 text-white text-center py-6">
-    <p>&copy; 2025 The Pinnacle. All Rights Reserved.</p>
+    <p>&copy;  2025 The Pinnacle. We are an authorized channel partner and not the project’s official builder. All information is for guidance only.CPRERA: PBRERA-HRY06-REA0254 </p>
   </footer>
 
   <!-- JS for reveal animations -->
